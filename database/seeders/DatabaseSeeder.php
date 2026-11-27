@@ -10,8 +10,9 @@ class DatabaseSeeder extends Seeder
     {
         // Urutan penting: kategori harus ada sebelum buku
         $this->call([
-            KategoriSeeder::class,
-            BukuSeeder::class,
-        ]);
+    UserSeeder::class,
+    KategoriSeeder::class,
+    BukuSeeder::class,
+]);
     }
 }
