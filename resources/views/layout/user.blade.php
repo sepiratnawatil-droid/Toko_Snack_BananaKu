@@ -8,9 +8,9 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 		<meta name="description" content="Sistem Perpustakaan Terpadu">
-		<meta name="keywords" content="perpustakaan, buku, katalog, peminjaman, siperdu">		
+		<meta name="keywords" content="Bananaku, keripik pisang, snack, makanan ringan">		
 		<!-- SITE TITLE -->
-		<title>@yield('title', 'Sistem Perpustakaan Terpadu')</title>			
+		<title>@yield('title', 'Bananaku keripik pisang renyah ')</title>			
 		<!-- Latest Bootstrap min CSS -->
 		<link rel="stylesheet" href="{{ asset('assetsUser/bootstrap/css/bootstrap.min.css') }}">		
 		<!-- Google Font -->
@@ -48,7 +48,9 @@
 				<div class="row">
 					<div class="col-20 align-self-center">
 						<div class="site-logo">
-							<a href="{{ route('user.beranda') }}"><img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"></a>          				
+							<a href="{{ route('user.beranda') }}"><Span  style="Front-size: 28px; font-weight: blod; color:#5361e8;" alt="Logo">Bananaku
+							</span>
+							</a>          				
 						</div>
 					</div><!--- END Col -->
 					
@@ -56,7 +58,7 @@
 						<nav id="main-menu">
 							<ul>							  
 								<li><a href="{{ route('user.beranda') }}">Home</a></li>
-								<li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
+								<li><a href="{{ route('user.katalog-buku') }}">Katalog Snack</a></li>
 							</ul>
 						</nav>
 					</div><!--- END Col -->
@@ -89,7 +91,7 @@
 					
 <ul class="mobile_menu">
     <li><a href="{{ route('user.beranda') }}">Home</a></li>
-    <li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
+    <li><a href="{{ route('user.katalog-buku') }}">Katalog Snack</a></li>
 
     @guest
         <li><a href="{{ route('login') }}">Sign In</a></li>
@@ -126,8 +128,9 @@
 				<div class="row">						
 					<div class="col-lg-3 col-sm-6 col-xs-12">
 						<div class="single_footer">
-							<a href="{{ route('user.beranda') }}"><img src="{{ asset('assetsUser/img/logo.png') }}" alt="Logo"></a>         
-							<p>Sistem Perpustakaan Terpadu untuk memudahkan pencarian dan peminjaman koleksi buku.</p>
+							<a href="{{ route('user.beranda') }}"><Span  style="Front-size: 28px; font-weight: blod; color:#5361e8;" alt="Logo">Bananaku
+							</span></a>         
+							<p>Bananaku menhadirkan keripik pisang berkualitas denga rasa renyah, gurih, dan manis yang cocok untuk menemani waktu santai bersama keluarga dan serta sahabat. </p>
 							<div class="social_profile">
 								<ul>
 									<li><a class="f_facebook" href="#"><i class="fa-solid fa-x"></i></a></li>
@@ -144,7 +147,7 @@
 							
 <ul>
     <li><a href="{{ route('user.beranda') }}">Home</a></li>
-    <li><a href="{{ route('user.katalog-buku') }}">Katalog Buku</a></li>
+    <li><a href="{{ route('user.katalog-buku') }}">Katalog snack</a></li>
 
     @auth
         @if (Auth::user()->isAdmin())
@@ -157,12 +160,12 @@
 					</div><!--- END COL -->	
 					<div class="col-lg-2 col-sm-6 col-xs-12">
 						<div class="single_footer">
-							<h4>Kategori Buku</h4>
+							<h4>Kategori snack</h4>
 							<ul>
-								<li><a href="#">Fiksi & Novel</a></li>
-								<li><a href="#">Sains & Teknologi</a></li>
-								<li><a href="#">Sejarah</a></li>
-								<li><a href="#">Pengembangan Diri</a></li>
+								<li><a href="#">keripik pisang original</a></li>
+								<li><a href="#">keripik pisang coklat</a></li>
+								<li><a href="#">keripik pisang keju</a></li>
+								<li><a href="#">keripik pisang manis</a></li>
 							</ul>
 						</div>
 					</div><!--- END COL -->
@@ -171,22 +174,22 @@
 							<h4>Info Kontak</h4>
 							<div class="sf_contact">
 								<span class="ti-map"></span>
-								<p>Jl. Perpustakaan No. 1, Indonesia</p>
+								<p>Indonesia</p>
 							</div>
 							<div class="sf_contact">
 								<span class="ti-mobile"></span>
-								<p>+62 812 3456 7890</p>
+								<p>Hubungi kami melalui kontak</p>
 							</div>
 							<div class="sf_contact">
 								<span class="ti-email"></span>
-								<p>info@perpustakaan.id</p>
+								<p>bananku@gmail.com</p>
 							</div>
 						</div>
 					</div><!--- END COL -->						
 					<div class="col-lg-2 col-sm-6 col-xs-12">
 						<div class="single_footer">
-							<h4>Download App</h4>
-							<p>Unduh aplikasi perpustakaan di Play Store dan App Store.</p>
+							<h4>Keunggulan bananaku</h4>
+							<p>keripik pisang pilihan dengan rasa yang lejat, renyah, gurih dan nikmat untuk menemani waktu santai.</p>
 							<a href="#"><img src="{{ asset('assetsUser/img/google-play.jpg') }}" class="foot_img" alt=""></a>  
 							<a href="#"><img src="{{ asset('assetsUser/img/app-store.jpg') }}" class="foot_img" alt=""></a>  
 						</div>
@@ -199,7 +202,7 @@
 		<!-- START FOOTER COPYRIGHT -->	
 		<div class="foot_copy">
 			<div class="footer_copyright">
-				<p>&copy; 2026 Sistem Perpustakaan Terpadu. All Rights Reserved.</p>
+				<p>&copy; 2026 Bananaku. All Rights Reserved.</p>
 			</div>	
 		</div>
 		<!-- END FOOTER COPYRIGHT -->	
