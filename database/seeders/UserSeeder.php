@@ -9,16 +9,22 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin SiPerdu',
-            'email' => 'admin@siperdu.test',
-            'password' => 'password',
-            'role' => 'admin',
-        ]);
+        $admin = User::query()
+            ->whereIn('email', ['admin.bananaku@gmail.com', 'admin@bananaku.test'])
+            ->orderByRaw('CASE WHEN email = ? THEN 0 ELSE 1 END', ['admin.bananaku@gmail.com'])
+            ->first() ?? new User();
 
-        User::create([
-            'name' => 'Budi Anggota',
-            'email' => 'user@siperdu.test',
+        $admin->fill([
+            'name' => 'Admin BananaKu',
+            'email' => 'admin.bananaku@gmail.com',
+            'password' => 'admin123',
+            'role' => 'admin',
+        ])->save();
+
+        User::updateOrCreate([
+            'email' => 'user@bananaku.test',
+        ], [
+            'name' => 'Pelanggan BananaKu',
             'password' => 'password',
             'role' => 'user',
         ]);

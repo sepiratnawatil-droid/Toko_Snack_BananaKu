@@ -1,14 +1,7 @@
 /* 
 ========================================================================
-   BOOTSTRAP 5 ADMIN TEMPLATE - SPARK ADMIN
+   BOOTSTRAP 5 ADMIN - BANANAKU ADMIN
    DASHBOARD CORE JAVASCRIPT MODULE
-   Developed with premium UI/UX standards
-
-   Template Name: Spark Admin
-   Version: 1.0 
-   Author: Spark Admin Team 
-   Email: hello.sparkadmin@gmail.com
-   URL: https://sparkadmin.web.id
 ========================================================================
 */
 
@@ -67,7 +60,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 fontFamily: 'Plus Jakarta Sans, sans-serif'
             },
-            colors: ['#072F1F', '#B4F105'], // Dark Green (Income), Lime Green (Expenses)
+            colors: ['#5C2D0C', '#F5B700'], // Chocolate Brown (Income), Banana Gold (Expenses)
             states: {
                 hover: {
                     filter: {

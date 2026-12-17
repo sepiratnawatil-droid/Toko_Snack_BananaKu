@@ -22,6 +22,8 @@ class User extends Authenticatable
     'email',
     'password',
     'role',
+    'alamat',
+    'telepon',
 ];
 
     /**
@@ -50,4 +52,9 @@ class User extends Authenticatable
 {
     return $this->role === 'admin';
 }
+
+    public function pesanan()
+    {
+        return $this->hasMany(Pesanan::class);
+    }
 }

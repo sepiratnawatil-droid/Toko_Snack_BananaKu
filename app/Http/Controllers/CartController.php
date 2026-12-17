@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Produk;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -10,30 +11,52 @@ class CartController extends Controller
     {
         $cart = session()->get('cart', []);
 
-        return view('user.cart', compact('cart'));
+        $items = [];
+        $total = 0;
+
+        foreach ($cart as $produkId => $jumlah) {
+            $produk = Produk::find($produkId);
+
+            if (!$produk) {
+                continue;
+            }
+
+            $subtotal = $produk->harga * $jumlah;
+            $total += $subtotal;
+
+            $items[] = [
+                'produk' => $produk,
+                'jumlah' => $jumlah,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        return view('user.cart', compact('items', 'total'));
     }
 
     public function add(Request $request)
     {
-        $id = $request->input('id');
-        $nama = $request->input('nama');
-        $harga = (int)$request->input('harga');
+        $request->validate([
+            'produk_id' => 'required|exists:produk,id',
+        ]);
 
-        $cart = session()->get('cart', []);
+        $produk = Produk::findOrFail($request->produk_id);
 
-        if (isset($cart[$id])) {
-            $cart[$id]['jumlah']++;
-        } else {
-            $cart[$id] = [
-                'nama' => $nama,
-                'harga' => $harga,
-                'jumlah' => 1
-            ];
+        if ($produk->stok < 1) {
+            return redirect()->back()->with('error', 'Stok produk habis.');
         }
 
+        $cart = session()->get('cart', []);
+        $jumlahSekarang = $cart[$produk->id] ?? 0;
+
+        if ($jumlahSekarang >= $produk->stok) {
+            return redirect()->back()->with('error', 'Jumlah melebihi stok yang tersedia.');
+        }
+
+        $cart[$produk->id] = $jumlahSekarang + 1;
         session()->put('cart', $cart);
 
-        return redirect()->back()->with('success', 'Produk berhasil ditambahkan!');
+        return redirect()->back()->with('success', 'Produk berhasil ditambahkan ke keranjang!');
     }
 
     public function remove($id)
@@ -44,6 +67,6 @@ class CartController extends Controller
 
         session()->put('cart', $cart);
 
-        return redirect()->back()->with('success', 'Produk berhasil dihapus!');
+        return redirect()->back()->with('success', 'Produk berhasil dihapus dari keranjang.');
     }
 }

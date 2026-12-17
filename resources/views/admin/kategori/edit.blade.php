@@ -2,11 +2,11 @@
 @extends('layout.admin')
 
 @section('title', 'Edit Kategori')
-@section('subtitle', 'Ubah nama kategori buku')
+@section('subtitle', 'Ubah nama kategori produk')
 
 @section('content')
 
-<div class="table-card-custom">
+<div class="table-card-custom text-start">
 
     <form action="{{ route('admin.kategori.update', $kategori->id) }}" method="POST">
         @csrf

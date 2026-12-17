@@ -1,12 +1,12 @@
   <!-- ==========================================
          START: Sidebar Component
-         Highly polished, dark-green sticky navigation
+         BananaKu Admin sticky navigation
          ========================================== -->
   <div class="sidebar-wrapper" id="sidebar">
     <!-- Brand Logo / Identity -->
     <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
-      <i class="bi bi-asterisk"></i>
-      <span>Admin SiPerdu</span>
+      <img src="{{ asset('assetsUser/img/logo-bananaku.jpg') }}" alt="BananaKu" class="sidebar-brand-logo">
+      <span>BananaKu</span>
     </a>
 
     <!-- Navigation Menu -->
@@ -24,13 +24,14 @@
           </li>
         </ul>
 
-        <!-- data buku -->
+        <!-- data produk -->
         <ul class="sidebar-menu-list">
           <li class="sidebar-menu-item">
-            <a href="{{ route('admin.buku.index') }}"
-            class="sidebar-menu-link {{ request()->routeIs('admin.buku.*') ? 'active' : '' }}"
-            id="menu-buku" title="Data Buku">
-              <span>Data Buku</span>
+            <a href="{{ route('admin.produk.index') }}"
+            class="sidebar-menu-link {{ request()->routeIs('admin.produk.*') ? 'active' : '' }}"
+            id="menu-produk" title="Data Produk">
+              <i class="bi bi-box-seam"></i>
+              <span>Data Produk</span>
             </a>
           </li>
         </ul>
@@ -47,16 +48,28 @@
     </li>
 </ul>
 
+<!-- data penjualan -->
+<ul class="sidebar-menu-list">
+    <li class="sidebar-menu-item">
+        <a href="{{ route('admin.penjualan.index') }}"
+           class="sidebar-menu-link {{ request()->routeIs('admin.penjualan.*') ? 'active' : '' }}"
+           id="menu-penjualan" title="Data Penjualan">
+            <i class="bi bi-cash-stack"></i>
+            <span>Data Penjualan</span>
+        </a>
+    </li>
+</ul>
+
       </div>
     </div>
 
     <!-- Sidebar Profile Card (Dynamic Footer) -->
     <div class="sidebar-profile">
       <img src="{{ asset('assetsAdmin/images/avatar.png') }}" alt="Administrator" class="sidebar-profile-img"
-        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+        onerror="this.src='{{ asset('assetsUser/img/logo-bananaku.jpg') }}'">
       <div class="sidebar-profile-info">
-<div class="sidebar-profile-name">{{ Auth::user()->name }}</div>
-<div class="sidebar-profile-email">{{ Auth::user()->email }}</div>
+        <div class="sidebar-profile-name">{{ Auth::user()->name }}</div>
+        <div class="sidebar-profile-email">{{ Auth::user()->email }}</div>
       </div>
     </div>
   </div>

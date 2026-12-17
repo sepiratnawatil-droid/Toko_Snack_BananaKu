@@ -1,14 +1,7 @@
 /* 
 ========================================================================
-   BOOTSTRAP 5 ADMIN TEMPLATE - SPARK ADMIN
-   DESIGN SYSTEM & CUSTOM STYLESHEET
-   Developed with premium UI/UX standards
-
-   Template Name: Spark Admin
-   Version: 1.0 
-   Author: Spark Admin Team 
-   Email: hello.sparkadmin@gmail.com
-   URL: https://sparkadmin.web.id
+   BOOTSTRAP 5 ADMIN DESIGN SYSTEM - BANANAKU ADMIN
+   Custom Stylesheet aligned with BananaKu Brand Identity
 ========================================================================
 */
 
@@ -51,32 +44,32 @@
    2. Design System Variables
 --------------------------------------------------------------------- */
 :root {
-    /* Colors */
-    --bs-body-bg: #F4F6F5; /* Canvas background: light, warm grayish-green */
+    /* Colors - BananaKu Brand Palette */
+    --bs-body-bg: #FAF6EE; /* Warm cream canvas */
     --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
     
-    --brand-forest-dark: #051C12;     /* Core sidebar/brand background */
-    --brand-forest-medium: #072F1F;   /* Alert banner / dark card BG */
-    --brand-forest-light: #1A3E30;    /* Interactive elements in dark mode */
-    --brand-lime: #B4F105;            /* Lime-yellow accent highlight */
-    --brand-lime-hover: #c1f824;      
-    --brand-lime-translucent: rgba(180, 241, 5, 0.15);
+    --brand-forest-dark: #3B1D0A;     /* Deep chocolate brown sidebar */
+    --brand-forest-medium: #5C2D0C;   /* Rich chocolate primary */
+    --brand-forest-light: #7A3E14;    /* Warm brown hover */
+    --brand-lime: #F5B700;            /* Golden banana accent */
+    --brand-lime-hover: #FFCA28;      
+    --brand-lime-translucent: rgba(245, 183, 0, 0.18);
     
-    --text-main: #0B130F;             /* Dark headers, main labels */
-    --text-muted-green: #6C7E75;      /* Secondary labels, muted details */
-    --text-sidebar-muted: #879A91;    /* Sidebar inactive link labels */
+    --text-main: #2D1608;             /* Dark chocolate headings/labels */
+    --text-muted-green: #7D685A;      /* Warm muted secondary text */
+    --text-sidebar-muted: #DECAB8;    /* Warm cream-tan sidebar link labels */
     
     --card-background: #FFFFFF;
-    --border-light: #E9EFEF;
-    --border-dark-green: rgba(255, 255, 255, 0.1);
+    --border-light: #EFE6D5;
+    --border-dark-green: rgba(255, 248, 231, 0.14);
     
     /* System Colors */
-    --sys-green: #22C55E;
-    --sys-green-bg: #DCFCE7;
-    --sys-red: #EF4444;
+    --sys-green: #4D8B31;
+    --sys-green-bg: #E9F5E3;
+    --sys-red: #DC2626;
     --sys-red-bg: #FEE2E2;
-    --sys-orange: #F97316;
-    --sys-orange-bg: #FFEDD5;
+    --sys-orange: #D97706;
+    --sys-orange-bg: #FEF3C7;
     
     /* Layout Configurations */
     --sidebar-width: 280px;
@@ -406,18 +399,18 @@ body.sidebar-minimized .sidebar-profile {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: rgba(244, 246, 245, 0.85);
+    background-color: rgba(250, 246, 238, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     margin-top: -2rem;
     margin-left: -2.5rem;
     margin-right: -2.5rem;
-    padding: 1.25rem 2.5rem;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.15rem 2.5rem;
+    border-bottom: 1px solid var(--border-light);
     display: grid !important;
-    grid-template-columns: 1fr 480px 1fr !important;
+    grid-template-columns: auto 1fr auto !important;
     align-items: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
     gap: 1.5rem;
 }
 
@@ -1578,12 +1571,12 @@ span.flatpickr-weekday {
     opacity: 1 !important;
 }
 
-/* Custom ApexCharts Hover Overrides for Lime-Yellow Color (#B4F105) */
-.apexcharts-bar-area[fill="#B4F105"]:hover,
-.apexcharts-bar-area[fill="#b4f105"]:hover,
-.apexcharts-pie-area[fill="#B4F105"]:hover,
-.apexcharts-pie-area[fill="#b4f105"]:hover {
-    fill: #c1f824 !important;
+/* Custom ApexCharts Hover Overrides for Banana Gold */
+.apexcharts-bar-area[fill="#F5B700"]:hover,
+.apexcharts-bar-area[fill="#f5b700"]:hover,
+.apexcharts-pie-area[fill="#F5B700"]:hover,
+.apexcharts-pie-area[fill="#f5b700"]:hover {
+    fill: #FFCA28 !important;
 }
 
 /* ---------------------------------------------------------------------
@@ -2215,13 +2208,13 @@ span.flatpickr-weekday {
 }
 
 .table-custom th {
-    background-color: #F8FAF9;
-    color: var(--text-muted-green);
+    background-color: #FFF9EC;
+    color: var(--brand-forest-medium);
     font-size: 0.75rem;
     text-transform: uppercase;
     font-weight: 700;
     letter-spacing: 0.05em;
-    border-bottom: 1px solid rgba(11, 19, 15, 0.08);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .table-custom tbody tr {
@@ -2229,7 +2222,7 @@ span.flatpickr-weekday {
 }
 
 .table-custom tbody tr:hover {
-    background-color: rgba(180, 241, 5, 0.03); /* Soft brand-lime-glow transparent hover */
+    background-color: rgba(245, 183, 0, 0.06);
 }
 
 .table-custom tbody tr:last-child td {
@@ -2803,26 +2796,26 @@ span.flatpickr-weekday {
 }
 
 .btn-custom-secondary {
-    background-color: var(--brand-lime);
-    border-color: var(--brand-lime);
-    color: #072F1F;
+    background-color: #EFE6D5;
+    border-color: #E2D4BC;
+    color: var(--brand-forest-dark);
 }
 
 .btn-custom-secondary:hover {
-    background-color: var(--brand-lime-hover);
-    border-color: var(--brand-lime-hover);
-    color: #072F1F;
+    background-color: #E5D7BE;
+    border-color: #D5C2A3;
+    color: var(--brand-forest-dark);
 }
 
 .btn-custom-light {
-    background-color: #F8FAF9;
-    border-color: rgba(11, 19, 15, 0.08);
+    background-color: #FAF6EE;
+    border-color: var(--border-light);
     color: var(--brand-forest-dark);
 }
 
 .btn-custom-light:hover {
-    background-color: #EEF2F0;
-    border-color: rgba(11, 19, 15, 0.12);
+    background-color: #F3EAD8;
+    border-color: #E2D4BC;
     color: var(--brand-forest-dark);
 }
 
@@ -2839,15 +2832,15 @@ span.flatpickr-weekday {
 }
 
 .btn-custom-warning {
-    background-color: #F59E0B;
-    border-color: #F59E0B;
-    color: #FFFFFF;
+    background-color: var(--brand-lime);
+    border-color: var(--brand-lime);
+    color: var(--brand-forest-dark);
 }
 
 .btn-custom-warning:hover {
-    background-color: #d97706;
-    border-color: #d97706;
-    color: #FFFFFF;
+    background-color: var(--brand-lime-hover);
+    border-color: var(--brand-lime-hover);
+    color: var(--brand-forest-dark);
 }
 
 /* Custom Buttons outline variants */
@@ -2871,7 +2864,7 @@ span.flatpickr-weekday {
 .btn-custom-outline-secondary:hover {
     background-color: var(--brand-lime);
     border-color: var(--brand-lime);
-    color: #072F1F;
+    color: var(--brand-forest-dark);
 }
 
 .btn-custom-outline-danger {
@@ -3182,6 +3175,123 @@ span.flatpickr-weekday {
 .text-lime {
     color: var(--brand-lime) !important;
 }
+
+/* ---------------------------------------------------------------------
+   25. BananaKu Admin Layout & Modal Polish
+   --------------------------------------------------------------------- */
+.sidebar-brand-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1.5px solid var(--brand-lime);
+    background-color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.card-custom {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-light) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-sm);
+    padding: 0.25rem !important;
+    margin-bottom: 0 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom.card-hover-shadow:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-custom .card-title {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--text-muted-green);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+}
+
+.card-custom .card-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.15;
+}
+
+.card-custom .card-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+}
+
+.table-card-custom {
+    padding: 1.5rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--brand-forest-medium);
+    box-shadow: 0 0 0 0.2rem rgba(92, 45, 12, 0.14);
+}
+
+.pagination .page-link {
+    color: var(--brand-forest-medium);
+    border-color: var(--border-light);
+    border-radius: var(--radius-md);
+    margin: 0 2px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--brand-forest-medium);
+    border-color: var(--brand-forest-medium);
+    color: #FFFFFF;
+}
+
+.modal-content {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-light);
+    padding: 1.1rem 1.4rem;
+}
+
+.modal-title {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.modal-body {
+    padding: 1.4rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-light);
+    padding: 1rem 1.4rem;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-custom {
+        grid-template-columns: auto 1fr auto !important;
+        padding: 1rem 1.25rem;
+        margin-left: -1.25rem;
+        margin-right: -1.25rem;
+    }
+    .main-wrapper {
+        padding: 1.5rem 1.25rem;
+    }
+}
+
 
 
 

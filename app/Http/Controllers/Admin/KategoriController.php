@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Controller;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
@@ -14,7 +13,7 @@ class KategoriController extends Controller
      */
    public function index()
 {
-    $kategori = Kategori::withCount('buku')
+    $kategori = Kategori::withCount('produk')
         ->orderBy('nama_kategori')
         ->get();
 
@@ -81,9 +80,9 @@ class KategoriController extends Controller
      */
    public function destroy(Kategori $kategori)
 {
-    if ($kategori->buku()->exists()) {
+    if ($kategori->produk()->exists()) {
         return redirect()->route('admin.kategori.index')
-            ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh buku.');
+            ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh produk.');
     }
 
     $kategori->delete();

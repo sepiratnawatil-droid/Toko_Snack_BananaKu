@@ -2,11 +2,11 @@
 @extends('layout.admin')
 
 @section('title', 'Tambah Kategori')
-@section('subtitle', 'Tambahkan kategori buku baru')
+@section('subtitle', 'Tambahkan kategori produk baru')
 
 @section('content')
 
-<div class="table-card-custom">
+<div class="table-card-custom text-start">
 
     <form action="{{ route('admin.kategori.store') }}" method="POST">
         @csrf

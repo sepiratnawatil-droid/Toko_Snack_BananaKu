@@ -8,11 +8,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Urutan penting: kategori harus ada sebelum buku
+        // Urutan penting: kategori harus ada sebelum produk
         $this->call([
-    UserSeeder::class,
-    KategoriSeeder::class,
-    BukuSeeder::class,
-]);
+            UserSeeder::class,
+            KategoriSeeder::class,
+            ProdukSeeder::class,
+        ]);
     }
 }

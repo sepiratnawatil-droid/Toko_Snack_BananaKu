@@ -2,8 +2,9 @@
 <?php
 
 use App\Http\Controllers\Admin\KategoriController;
-use App\Http\Controllers\Admin\BukuController;
+use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PenjualanController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -18,8 +19,8 @@ use Illuminate\Support\Facades\Auth;
 Route::get('/', [HomeController::class, 'beranda'])
     ->name('user.beranda');
 
-Route::get('/katalog-buku', [HomeController::class, 'katalogBuku'])
-    ->name('user.katalog-buku');
+Route::get('/katalog', [HomeController::class, 'katalog'])
+    ->name('user.katalog');
 
 
 // ===== KERANJANG ===== //
@@ -42,13 +43,14 @@ Route::get('/checkout', [CheckoutController::class, 'index'])
 Route::post('/checkout/proses', [CheckoutController::class, 'proses'])
     ->name('user.checkout.proses');
 
+Route::get('/pesanan-sukses/{pesanan}', [CheckoutController::class, 'sukses'])
+    ->name('user.pesanan-sukses');
+
 
 // ===== RIWAYAT PESANAN ===== //
-Route::get('/checkout', [CheckoutController::class, 'index'])->name('user.checkout');
-Route::post('/checkout/proses', [CheckoutController::class, 'proses'])->name('user.checkout.proses');
+
 Route::get('/riwayat-pesanan', [RiwayatPesananController::class, 'index'])
     ->name('user.riwayat-pesanan');
-
 
 
 // ===== PENGARAH SETELAH LOGIN ===== //
@@ -88,10 +90,18 @@ Route::prefix('admin')
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::resource('buku', BukuController::class);
+        Route::resource('produk', ProdukController::class);
 
         Route::resource('kategori', KategoriController::class);
 
+        Route::get('/penjualan', [PenjualanController::class, 'index'])
+            ->name('penjualan.index');
+
+        Route::get('/penjualan/{pesanan}', [PenjualanController::class, 'show'])
+            ->name('penjualan.show');
+
+        Route::patch('/penjualan/{pesanan}/status', [PenjualanController::class, 'updateStatus'])
+            ->name('penjualan.status');
     });
 
 
